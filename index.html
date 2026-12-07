@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>yc-writing — write it right the first time</title>
+<meta name="description" content="A writing skill for Claude Code and Codex that gets prose right from the first draft, in your own voice.">
+<style>
+:root{--bg:#f6f5f1;--ink:#1b1b19;--muted:#66655f;--rule:#dcdad2;--code:#ecebe5;--accent:#b33c0b}
+@media(prefers-color-scheme:dark){:root{--bg:#161614;--ink:#ecece6;--muted:#a3a29a;--rule:#35342f;--code:#22221f;--accent:#f08a50}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo",sans-serif}
+main{max-width:640px;margin:0 auto;padding:96px 24px 64px}
+h1{font:400 44px/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.01em;margin:0 0 16px}
+h1 em{color:var(--accent)}
+h2{font-size:15px;font-weight:600;margin:48px 0 12px}
+p{margin:0 0 16px}
+.lead{font-size:19px;color:var(--muted);margin-bottom:32px}
+.tools{font-size:14px;color:var(--muted);margin-bottom:40px}
+.tools span{border:1px solid var(--rule);border-radius:3px;padding:2px 8px;margin-right:6px}
+.cmd{display:flex;align-items:center;gap:8px;background:var(--code);border:1px solid var(--rule);border-radius:4px;padding:10px 12px;margin:0 0 10px}
+.cmd code{flex:1;font:13px/1.5 ui-monospace,"SF Mono",Menlo,monospace;overflow-x:auto;white-space:nowrap}
+.cmd small{font-size:12px;color:var(--muted);white-space:nowrap}
+button{font:12px ui-monospace,Menlo,monospace;color:var(--muted);background:none;border:1px solid var(--rule);border-radius:3px;padding:3px 8px;cursor:pointer}
+button:hover{color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent);text-underline-offset:3px}
+ul{padding-left:20px;margin:0 0 16px}
+li{margin:6px 0}
+footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+footer a{color:inherit}
+@media(max-width:560px){main{padding-top:56px}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Write it <em>right</em> the first time</h1>
+<p class="lead">A writing skill for Claude Code and Codex. It decides who the text is for before drafting, and writes in your voice from your own samples, so there is less to fix afterwards.</p>
+<p class="tools"><span>Claude Code</span><span>Codex</span></p>
+
+<h2>Install the skill</h2>
+<div class="cmd"><code>git clone https://github.com/yyoonchul/yc-writing ~/.claude/skills/writing</code><button type="button">copy</button></div>
+<div class="cmd"><code>git clone https://github.com/yyoonchul/yc-writing ~/.codex/skills/writing</code><button type="button">copy</button></div>
+<p>Put two or three pieces you wrote into <code>voice/</code> for each kind of text, or add them with <code>/writing update</code>. Then ask for an essay, an email, or a report, or call <code>/writing</code>.</p>
+
+<h2>Or just the guidelines</h2>
+<div class="cmd"><code>curl -fsSL yyoonchul.github.io/yc-writing/writing.md &gt;&gt; ~/.codex/AGENTS.md</code><button type="button">copy</button></div>
+<div class="cmd"><code>curl -fsSL yyoonchul.github.io/yc-writing/writing.md &gt;&gt; ~/.claude/CLAUDE.md</code><button type="button">copy</button></div>
+
+<h2>What it does</h2>
+<ul>
+<li>Settles reader, purpose, kind, and length first, and asks only for what it cannot infer.</li>
+<li>Reads your samples before writing. They outweigh every other rule.</li>
+<li>Keeps ten plain principles instead of a long list of banned words.</li>
+<li>Rereads once as the reader and fixes only what fails.</li>
+</ul>
+<p>Rules that pile up across the system prompt, skills, and project files over-constrain newer models. This skill stays short on purpose. To clean up text that already exists, use an editing skill such as <a href="https://github.com/blader/humanizer">humanizer</a>.</p>
+
+<footer>
+yc-writing · <a href="SKILL.md">SKILL.md</a> · <a href="writing.md">writing.md</a> · <a href="writing.ko.md">한국어</a> · <a href="https://github.com/yyoonchul/yc-writing">GitHub</a> · MIT
+</footer>
+</main>
+<script>
+document.querySelectorAll('.cmd button').forEach(b=>b.addEventListener('click',()=>{
+  navigator.clipboard.writeText(b.previousElementSibling.textContent).then(()=>{b.textContent='copied';setTimeout(()=>b.textContent='copy',1500)});
+}));
+</script>
+</body>
+</html>
