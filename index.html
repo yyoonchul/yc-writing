@@ -25,7 +25,7 @@
 ]}]}
 </script>
 <style>
-:root{--serif:Georgia,"Times New Roman","Noto Serif KR","AppleMyungjo",serif;--ink:#191919;--muted:#4a4743;--accent:#b33c0b;--panel:#111110;--panel-ink:#ecece6;--panel-muted:#8f8d86;--panel-rule:#2c2c29}
+:root{--serif:Georgia,"Times New Roman","Noto Serif KR","AppleMyungjo",serif;--ink:#191919;--muted:#4a4743;--accent:#b33c0b;--panel:rgba(17,17,16,.66);--panel-ink:#ecece6;--panel-muted:rgba(255,255,255,.62);--panel-rule:rgba(255,255,255,.14)}
 *{box-sizing:border-box}
 html{background:#e9dccd}
 body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.7 var(--serif);background:url(bg.jpg) 70% center/cover no-repeat fixed}
@@ -33,11 +33,11 @@ main{max-width:780px;margin:0 auto;text-align:center;align-items:center;padding:
 h1{font:400 60px/1.12 var(--serif);letter-spacing:-.015em;margin:0 0 clamp(16px,3vh,28px)}
 h1 em{color:var(--accent)}
 .lead{font-size:20px;color:var(--muted);max-width:30em;margin:0 auto clamp(24px,4vh,40px)}
-.panel{width:100%;text-align:left;background:var(--panel);color:var(--panel-ink);border-radius:12px;box-shadow:0 10px 30px rgba(40,25,10,.18)}
+.panel{width:100%;text-align:left;background:var(--panel);color:var(--panel-ink);border-radius:12px;box-shadow:0 10px 30px rgba(40,25,10,.18);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1)}
 .tabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--panel-rule)}
 .tabs button{font:400 15px/1 var(--serif);color:var(--panel-muted);background:none;border:0;border-radius:6px;padding:9px 14px;cursor:pointer}
 .tabs button:hover{color:var(--panel-ink)}
-.tabs button[aria-selected=true]{color:var(--panel-ink);background:#262624}
+.tabs button[aria-selected=true]{color:var(--panel-ink);background:rgba(255,255,255,.12)}
 .cmd{display:flex;align-items:center;gap:12px;padding:16px 18px}
 .cmd code{flex:1;min-width:0;font:14px/1.5 ui-monospace,"SF Mono",Menlo,monospace;white-space:pre-wrap;word-break:break-all}
 .copy{font:12px ui-monospace,Menlo,monospace;color:var(--panel-muted);background:none;border:1px solid var(--panel-rule);border-radius:4px;padding:4px 10px;cursor:pointer}
