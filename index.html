@@ -32,6 +32,23 @@ footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--rule);font-si
 footer a{color:inherit}
 @media(max-width:560px){main{padding-top:56px}h1{font-size:34px}}
 </style>
+<link rel="canonical" href="https://yyoonchul.github.io/yc-writing/">
+<meta name="keywords" content="Claude Code skill, Codex skill, Agent Skills, AI writing, writing skill, SKILL.md, write in my voice, avoid AI writing, humanizer alternative">
+<meta property="og:type" content="website">
+<meta property="og:title" content="yc-writing: a writing skill for Claude Code and Codex">
+<meta property="og:description" content="Gets prose right from the first draft: sets reader and purpose, then writes in your voice from your own samples.">
+<meta property="og:url" content="https://yyoonchul.github.io/yc-writing/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareSourceCode","name":"yc-writing","description":"An Agent Skill for Claude Code and Codex that writes essays, blog posts, reports, applications, and emails from the first draft, in the writer's own voice.","codeRepository":"https://github.com/yyoonchul/yc-writing","url":"https://yyoonchul.github.io/yc-writing/","license":"https://opensource.org/licenses/MIT","programmingLanguage":"Markdown","keywords":"Claude Code, Codex, Agent Skills, writing, voice"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I install the yc-writing skill in Claude Code?","acceptedAnswer":{"@type":"Answer","text":"Run: git clone https://github.com/yyoonchul/yc-writing ~/.claude/skills/writing"}},
+{"@type":"Question","name":"How do I install it in Codex?","acceptedAnswer":{"@type":"Answer","text":"Run: git clone https://github.com/yyoonchul/yc-writing ~/.codex/skills/writing"}},
+{"@type":"Question","name":"How is it different from humanizer?","acceptedAnswer":{"@type":"Answer","text":"Humanizer edits text that already exists. yc-writing is used while drafting: it sets reader, purpose, kind, and length first and matches your own writing samples."}}
+]}]}
+</script>
 </head>
 <body>
 <main>
@@ -44,10 +61,6 @@ footer a{color:inherit}
 <div class="cmd"><code>git clone https://github.com/yyoonchul/yc-writing ~/.codex/skills/writing</code><button type="button">copy</button></div>
 <p>Put two or three pieces you wrote into <code>voice/</code> for each kind of text, or add them with <code>/writing update</code>. Then ask for an essay, an email, or a report, or call <code>/writing</code>.</p>
 
-<h2>Or just the guidelines</h2>
-<div class="cmd"><code>curl -fsSL yyoonchul.github.io/yc-writing/writing.md &gt;&gt; ~/.codex/AGENTS.md</code><button type="button">copy</button></div>
-<div class="cmd"><code>curl -fsSL yyoonchul.github.io/yc-writing/writing.md &gt;&gt; ~/.claude/CLAUDE.md</code><button type="button">copy</button></div>
-
 <h2>What it does</h2>
 <ul>
 <li>Settles reader, purpose, kind, and length first, and asks only for what it cannot infer.</li>
@@ -58,7 +71,7 @@ footer a{color:inherit}
 <p>Rules that pile up across the system prompt, skills, and project files over-constrain newer models. This skill stays short on purpose. To clean up text that already exists, use an editing skill such as <a href="https://github.com/blader/humanizer">humanizer</a>.</p>
 
 <footer>
-yc-writing · <a href="SKILL.md">SKILL.md</a> · <a href="writing.md">writing.md</a> · <a href="writing.ko.md">한국어</a> · <a href="https://github.com/yyoonchul/yc-writing">GitHub</a> · MIT
+yc-writing · <a href="SKILL.md">SKILL.md</a> · <a href="SKILL.ko.md">한국어</a> · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/yyoonchul/yc-writing">GitHub</a> · MIT
 </footer>
 </main>
 <script>

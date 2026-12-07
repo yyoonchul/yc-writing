@@ -1,0 +1,21 @@
+# yc-writing
+
+> An Agent Skill for Claude Code and Codex that writes prose a person will read (essays, blog posts, reports, applications, emails, announcements) from the first draft, in the writer's own voice. It sets reader, purpose, kind, and length before drafting, reads the writer's samples in voice/, and keeps ten short principles instead of a list of banned words.
+
+Install in Claude Code: `git clone https://github.com/yyoonchul/yc-writing ~/.claude/skills/writing`
+Install in Codex: `git clone https://github.com/yyoonchul/yc-writing ~/.codex/skills/writing`
+Use: call `/writing` (Claude Code) or `$writing` (Codex), or ask for a text in plain words. `/writing update` adds a finished piece of your own to voice/.
+
+It is for drafting. To edit text that already exists, use an editing skill such as humanizer. For READMEs, API docs, and PR descriptions, use a technical-writing skill.
+
+## Skill
+
+- [SKILL.md](https://yyoonchul.github.io/yc-writing/SKILL.md): the skill in English
+- [SKILL.ko.md](https://yyoonchul.github.io/yc-writing/SKILL.ko.md): the skill in Korean
+- [references/update.md](https://yyoonchul.github.io/yc-writing/references/update.md): how `/writing update` adds a sample
+- [voice/README.md](https://yyoonchul.github.io/yc-writing/voice/README.md): how to organize writing samples
+
+## Optional
+
+- [README.md](https://github.com/yyoonchul/yc-writing/blob/main/README.md): overview and install
+- [GitHub repository](https://github.com/yyoonchul/yc-writing)
