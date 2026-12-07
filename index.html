@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <title>yc-writing: write it before, not fix it after</title>
 <meta name="description" content="A writing skill for Claude Code and Codex. It writes in your own voice from the first draft, and gets closer every time you add a piece you wrote.">
 <link rel="canonical" href="https://yyoonchul.github.io/yc-writing/">
@@ -25,65 +25,42 @@
 ]}]}
 </script>
 <style>
-:root{
-  --paper:#fbf9f3;--line:rgba(96,130,180,.18);--margin:rgba(214,92,72,.35);
-  --ink:#1d1c1a;--muted:#6a675f;--rule:#dcd8cc;--box:#fffefa;--accent:#b33c0b;
-  --lh:32px;
-}
-@media(prefers-color-scheme:dark){:root{
-  --paper:#191917;--line:rgba(140,165,200,.10);--margin:rgba(230,110,90,.28);
-  --ink:#ecebe4;--muted:#a2a098;--rule:#38372f;--box:#21211e;--accent:#f08a50;
-}}
+:root{--serif:Georgia,"Times New Roman","Noto Serif KR","AppleMyungjo",serif;--ink:#f3f1eb;--muted:#c8c4b9;--rule:rgba(255,255,255,.18);--box:rgba(18,18,17,.62);--accent:#f4a06a}
 *{box-sizing:border-box}
-html{background:var(--paper)}
+html{background:#121211}
 body{
   margin:0;min-height:100vh;color:var(--ink);
-  font:17px/var(--lh) -apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo",sans-serif;
-  background:
-    linear-gradient(90deg,transparent 79px,var(--margin) 79px,var(--margin) 81px,transparent 81px),
-    repeating-linear-gradient(180deg,transparent 0,transparent calc(var(--lh) - 1px),var(--line) calc(var(--lh) - 1px),var(--line) var(--lh));
-  background-attachment:fixed;
+  font:18px/1.7 var(--serif);
+  background:linear-gradient(100deg,rgba(10,10,9,.88) 0%,rgba(10,10,9,.72) 55%,rgba(10,10,9,.45) 100%),url(bg.jpg) 70% center/cover no-repeat fixed;
 }
-.scribble{position:fixed;right:24px;bottom:24px;width:calc((100vw - 680px)/2 - 48px);max-width:360px;opacity:.2;pointer-events:none;color:var(--ink)}
-@media(max-width:1180px){.scribble{display:none}}
-main{position:relative;max-width:680px;margin:0 auto;padding:clamp(24px,8vh,96px) 24px 20px 112px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-.brand{font:600 14px/var(--lh) ui-monospace,"SF Mono",Menlo,monospace;color:var(--muted);margin:0 0 calc(var(--lh)*2)}
-h1{font:400 52px/64px Georgia,"Times New Roman",serif;letter-spacing:-.015em;margin:0 0 clamp(16px,3vh,32px)}
+main{max-width:680px;margin:0 auto;padding:clamp(24px,10vh,112px) 24px 20px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+h1{font:400 56px/1.15 var(--serif);letter-spacing:-.015em;margin:0 0 clamp(16px,3vh,28px)}
 h1 em{color:var(--accent)}
-.lead{font-size:19px;color:var(--muted);max-width:30em;margin:0 0 clamp(16px,3vh,32px)}
+.lead{font-size:20px;color:var(--muted);max-width:30em;margin:0 0 clamp(20px,4vh,36px)}
 .tabs{display:flex;gap:4px;margin:0}
-.tabs button{font:500 14px/1 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--muted);background:none;border:1px solid transparent;border-bottom:0;border-radius:6px 6px 0 0;padding:9px 14px;cursor:pointer}
+.tabs button{font:400 15px/1 var(--serif);color:var(--muted);background:none;border:1px solid transparent;border-bottom:0;border-radius:6px 6px 0 0;padding:9px 14px;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected=true]{color:var(--ink);background:var(--box);border-color:var(--rule)}
-.cmd{display:flex;align-items:center;gap:10px;background:var(--box);border:1px solid var(--rule);border-radius:0 6px 6px 6px;padding:12px 14px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.cmd{display:flex;align-items:center;gap:10px;background:var(--box);border:1px solid var(--rule);border-radius:0 6px 6px 6px;padding:12px 14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .cmd code{flex:1;min-width:0;font:13.5px/1.5 ui-monospace,"SF Mono",Menlo,monospace;white-space:pre-wrap;word-break:break-all}
 .copy{font:12px ui-monospace,Menlo,monospace;color:var(--muted);background:none;border:1px solid var(--rule);border-radius:4px;padding:4px 10px;cursor:pointer}
 .copy:hover{color:var(--ink)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.points{list-style:none;padding:0;margin:clamp(24px,6vh,64px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.points b{display:block;font:400 21px/var(--lh) Georgia,serif}
-.points span{display:block;font-size:14.5px;line-height:24px;color:var(--muted)}
-.points code{font:13px ui-monospace,Menlo,monospace}
-footer{margin-top:auto;padding-top:clamp(16px,4vh,32px);font-size:14px;color:var(--muted)}
+.points{list-style:none;padding:0;margin:clamp(28px,7vh,72px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.points b{display:block;font:400 21px/1.4 var(--serif);margin-bottom:6px}
+.points span{display:block;font-size:15.5px;line-height:1.6;color:var(--muted)}
+.points code{font:13px ui-monospace,Menlo,monospace;color:var(--ink)}
+footer{margin-top:auto;padding-top:clamp(16px,4vh,32px);font-size:15px;color:var(--muted)}
 footer a{color:inherit;text-underline-offset:3px}
 @media(max-width:720px){
-  body{background:repeating-linear-gradient(180deg,transparent 0,transparent calc(var(--lh) - 1px),var(--line) calc(var(--lh) - 1px),var(--line) var(--lh));background-attachment:fixed}
-  main{padding:calc(var(--lh)*2) 20px var(--lh)}
-  h1{font-size:38px;line-height:48px}
-  .points{grid-template-columns:1fr;gap:16px}
+  body{background:linear-gradient(rgba(10,10,9,.8),rgba(10,10,9,.88)),url(bg.jpg) 70% center/cover no-repeat fixed}
+  main{padding:48px 20px 20px}
+  h1{font-size:40px}
+  .points{grid-template-columns:1fr;gap:18px}
 }
 </style>
 </head>
 <body>
-<svg class="scribble" viewBox="0 0 520 260" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M20 70c14-28 26-30 24-6s-8 34 4 14 20-36 24-12-6 30 8 10 18-24 22-6 0 22 12 6 16-20 26-10 4 18 16 4 18-18 26-4 2 16 14 4 20-16 30-2"/>
-  <path d="M290 64c10-12 22-14 22 2s-12 20 2 8 18-22 24-6-4 18 10 6 16-18 24-2 2 14 14 2"/>
-  <path d="M20 134c12-20 22-22 22-4s-6 22 6 8 16-24 20-6-4 20 10 6 14-16 22-2 0 16 14 2 18-18 26-2 2 14 16 0 16-14 24 0"/>
-  <path d="M252 132c12-16 24-18 22 0s-8 18 6 6 18-20 22-4-2 16 12 4 14-16 22 0"/>
-  <path d="M20 198c12-22 24-22 22-2s-8 22 6 6 18-22 22-4-4 18 10 4 16-16 24 0 2 14 14 0"/>
-  <path d="M236 230 470 32"/>
-  <path d="M470 32l18-14 8 10-18 14z"/>
-  <path d="M236 230l-6 14 14-6"/>
-</svg>
 <main>
 <h1>Write it right <em>before</em>,<br>not fix it after.</h1>
 <p class="lead">A writing skill for Claude Code and Codex that drafts in your own voice, and gets closer every time you add something you wrote.</p>
@@ -101,7 +78,7 @@ footer a{color:inherit;text-underline-offset:3px}
 </ul>
 
 <footer>
-<a href="https://github.com/yyoonchul/yc-writing">GitHub</a> · <a href="SKILL.md">SKILL.md</a> · <a href="SKILL.ko.md">한국어</a> · <a href="llms.txt">llms.txt</a> · MIT
+<a href="https://github.com/yyoonchul/yc-writing">GitHub</a> · <a href="SKILL.md">SKILL.md</a> · <a href="SKILL.ko.md">한국어</a> · <a href="llms.txt">llms.txt</a> · MIT · Photo <a href="https://commons.wikimedia.org/wiki/File:Pen-writing-notes-studying.jpg">CC0</a>
 </footer>
 </main>
 <script>
