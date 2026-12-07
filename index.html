@@ -30,7 +30,7 @@
 html{background:#e9dccd}
 body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.7 var(--serif);background:url(bg.jpg) 70% center/cover no-repeat fixed}
 main{max-width:780px;margin:0 auto;text-align:center;align-items:center;padding:clamp(24px,10vh,112px) 24px 16px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-h1{font:400 60px/1.12 var(--serif);letter-spacing:-.015em;margin:0 0 clamp(16px,3vh,28px)}
+h1{font:400 60px/1.12 var(--serif);letter-spacing:-.015em;margin:0 0 clamp(24px,5vh,48px)}
 h1 em{color:var(--accent)}
 .panel{width:100%;text-align:left;background:var(--panel);color:var(--panel-ink);border-radius:12px;box-shadow:0 10px 30px rgba(40,25,10,.18);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1)}
 .tabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--panel-rule)}
@@ -42,7 +42,7 @@ h1 em{color:var(--accent)}
 .copy{font:12px ui-monospace,Menlo,monospace;color:var(--panel-muted);background:none;border:1px solid var(--panel-rule);border-radius:4px;padding:4px 10px;cursor:pointer}
 .copy:hover{color:var(--panel-ink)}
 button:focus-visible,a:focus-visible{outline:2px solid #ea580c;outline-offset:2px}
-.points{list-style:none;padding:0;margin:clamp(8px,2vh,16px) 0 clamp(28px,6vh,56px);display:grid;grid-template-columns:repeat(3,1fr);gap:28px;width:100%}
+.points{list-style:none;padding:0;margin:clamp(28px,6vh,56px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;width:100%}
 .points b{display:block;font:400 21px/1.4 var(--serif);margin-bottom:6px}
 .points span{display:block;font-size:15.5px;line-height:1.6;color:var(--muted)}
 .points code{font:13px ui-monospace,Menlo,monospace;color:var(--ink)}
@@ -59,12 +59,6 @@ footer a{color:inherit;text-underline-offset:3px}
 <main>
 <h1>Write it right <em>before</em>,<br>not fix it after.</h1>
 
-<ul class="points">
-  <li><b>Before, not after</b><span>It settles who the text is for and what it should do before the first sentence, so there is little left to fix.</span></li>
-  <li><b>Your voice</b><span>It reads your own essays, posts, and emails in <code>voice/</code> and writes like them, not like a model.</span></li>
-  <li><b>Grows with you</b><span>Finish a piece, run <code id="upd">/writing update</code>, and the next draft sounds more like you.</span></li>
-</ul>
-
 <div class="panel">
 <div class="tabs" role="tablist" aria-label="Provider">
   <button role="tab" aria-selected="true" data-p="claude">Claude Code</button>
@@ -72,6 +66,12 @@ footer a{color:inherit;text-underline-offset:3px}
 </div>
 <div class="cmd" role="tabpanel"><code id="cmd">git clone https://github.com/yyoonchul/yc-writing ~/.claude/skills/writing</code><button class="copy" type="button">copy</button></div>
 </div>
+
+<ul class="points">
+  <li><b>Before, not after</b><span>It settles who the text is for and what it should do before the first sentence, so there is little left to fix.</span></li>
+  <li><b>Your voice</b><span>It reads your own essays, posts, and emails in <code>voice/</code> and writes like them, not like a model.</span></li>
+  <li><b>Grows with you</b><span>Finish a piece, run <code id="upd">/writing update</code>, and the next draft sounds more like you.</span></li>
+</ul>
 
 
 <footer>
