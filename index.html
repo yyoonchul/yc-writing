@@ -4,80 +4,122 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>yc-writing — write it right the first time</title>
-<meta name="description" content="A writing skill for Claude Code and Codex that gets prose right from the first draft, in your own voice.">
-<style>
-:root{--bg:#f6f5f1;--ink:#1b1b19;--muted:#66655f;--rule:#dcdad2;--code:#ecebe5;--accent:#b33c0b}
-@media(prefers-color-scheme:dark){:root{--bg:#161614;--ink:#ecece6;--muted:#a3a29a;--rule:#35342f;--code:#22221f;--accent:#f08a50}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo",sans-serif}
-main{max-width:640px;margin:0 auto;padding:96px 24px 64px}
-h1{font:400 44px/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.01em;margin:0 0 16px}
-h1 em{color:var(--accent)}
-h2{font-size:15px;font-weight:600;margin:48px 0 12px}
-p{margin:0 0 16px}
-.lead{font-size:19px;color:var(--muted);margin-bottom:32px}
-.tools{font-size:14px;color:var(--muted);margin-bottom:40px}
-.tools span{border:1px solid var(--rule);border-radius:3px;padding:2px 8px;margin-right:6px}
-.cmd{display:flex;align-items:center;gap:8px;background:var(--code);border:1px solid var(--rule);border-radius:4px;padding:10px 12px;margin:0 0 10px}
-.cmd code{flex:1;font:13px/1.5 ui-monospace,"SF Mono",Menlo,monospace;overflow-x:auto;white-space:nowrap}
-.cmd small{font-size:12px;color:var(--muted);white-space:nowrap}
-button{font:12px ui-monospace,Menlo,monospace;color:var(--muted);background:none;border:1px solid var(--rule);border-radius:3px;padding:3px 8px;cursor:pointer}
-button:hover{color:var(--ink)}
-button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-a{color:var(--accent);text-underline-offset:3px}
-ul{padding-left:20px;margin:0 0 16px}
-li{margin:6px 0}
-footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
-footer a{color:inherit}
-@media(max-width:560px){main{padding-top:56px}h1{font-size:34px}}
-</style>
+<title>yc-writing: write it before, not fix it after</title>
+<meta name="description" content="A writing skill for Claude Code and Codex. It writes in your own voice from the first draft, and gets closer every time you add a piece you wrote.">
 <link rel="canonical" href="https://yyoonchul.github.io/yc-writing/">
 <meta name="keywords" content="Claude Code skill, Codex skill, Agent Skills, AI writing, writing skill, SKILL.md, write in my voice, avoid AI writing, humanizer alternative">
 <meta property="og:type" content="website">
-<meta property="og:title" content="yc-writing: a writing skill for Claude Code and Codex">
-<meta property="og:description" content="Gets prose right from the first draft: sets reader and purpose, then writes in your voice from your own samples.">
+<meta property="og:title" content="yc-writing: write it before, not fix it after">
+<meta property="og:description" content="A writing skill for Claude Code and Codex that drafts in your own voice and grows as you add your writing.">
 <meta property="og:url" content="https://yyoonchul.github.io/yc-writing/">
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"SoftwareSourceCode","name":"yc-writing","description":"An Agent Skill for Claude Code and Codex that writes essays, blog posts, reports, applications, and emails from the first draft, in the writer's own voice.","codeRepository":"https://github.com/yyoonchul/yc-writing","url":"https://yyoonchul.github.io/yc-writing/","license":"https://opensource.org/licenses/MIT","programmingLanguage":"Markdown","keywords":"Claude Code, Codex, Agent Skills, writing, voice"},
+{"@type":"SoftwareSourceCode","name":"yc-writing","description":"An Agent Skill for Claude Code and Codex that writes essays, blog posts, reports, applications, and emails from the first draft, in the writer's own voice, and improves as the writer adds samples.","codeRepository":"https://github.com/yyoonchul/yc-writing","url":"https://yyoonchul.github.io/yc-writing/","license":"https://opensource.org/licenses/MIT","programmingLanguage":"Markdown","keywords":"Claude Code, Codex, Agent Skills, writing, voice"},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How do I install the yc-writing skill in Claude Code?","acceptedAnswer":{"@type":"Answer","text":"Run: git clone https://github.com/yyoonchul/yc-writing ~/.claude/skills/writing"}},
 {"@type":"Question","name":"How do I install it in Codex?","acceptedAnswer":{"@type":"Answer","text":"Run: git clone https://github.com/yyoonchul/yc-writing ~/.codex/skills/writing"}},
-{"@type":"Question","name":"How is it different from humanizer?","acceptedAnswer":{"@type":"Answer","text":"Humanizer edits text that already exists. yc-writing is used while drafting: it sets reader, purpose, kind, and length first and matches your own writing samples."}}
+{"@type":"Question","name":"How is it different from humanizer?","acceptedAnswer":{"@type":"Answer","text":"Humanizer edits text that already exists. yc-writing is used before and while drafting: it sets reader, purpose, kind, and length first and matches your own writing samples."}},
+{"@type":"Question","name":"How does it learn my voice?","acceptedAnswer":{"@type":"Answer","text":"Put two or three pieces you wrote in voice/ for each kind of text. Run /writing update (or $writing update in Codex) to add each new piece you finish."}}
 ]}]}
 </script>
+<style>
+:root{
+  --paper:#fbf9f3;--line:rgba(96,130,180,.18);--margin:rgba(214,92,72,.35);
+  --ink:#1d1c1a;--muted:#6a675f;--rule:#dcd8cc;--box:#fffefa;--accent:#b33c0b;
+  --lh:32px;
+}
+@media(prefers-color-scheme:dark){:root{
+  --paper:#191917;--line:rgba(140,165,200,.10);--margin:rgba(230,110,90,.28);
+  --ink:#ecebe4;--muted:#a2a098;--rule:#38372f;--box:#21211e;--accent:#f08a50;
+}}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  font:17px/var(--lh) -apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo",sans-serif;
+  background:
+    linear-gradient(90deg,transparent 79px,var(--margin) 79px,var(--margin) 81px,transparent 81px),
+    repeating-linear-gradient(180deg,transparent 0,transparent calc(var(--lh) - 1px),var(--line) calc(var(--lh) - 1px),var(--line) var(--lh));
+  background-attachment:fixed;
+}
+.scribble{position:fixed;right:24px;bottom:24px;width:calc((100vw - 680px)/2 - 48px);max-width:360px;opacity:.2;pointer-events:none;color:var(--ink)}
+@media(max-width:1180px){.scribble{display:none}}
+main{position:relative;max-width:680px;margin:0 auto;padding:calc(var(--lh)*3) 24px calc(var(--lh)*2) 112px;min-height:100vh;display:flex;flex-direction:column}
+.brand{font:600 14px/var(--lh) ui-monospace,"SF Mono",Menlo,monospace;color:var(--muted);margin:0 0 calc(var(--lh)*2)}
+h1{font:400 52px/64px Georgia,"Times New Roman",serif;letter-spacing:-.015em;margin:0 0 var(--lh)}
+h1 em{color:var(--accent)}
+.lead{font-size:19px;color:var(--muted);max-width:30em;margin:0 0 var(--lh)}
+.tabs{display:flex;gap:4px;margin:0}
+.tabs button{font:500 14px/1 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--muted);background:none;border:1px solid transparent;border-bottom:0;border-radius:6px 6px 0 0;padding:9px 14px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);background:var(--box);border-color:var(--rule)}
+.cmd{display:flex;align-items:center;gap:10px;background:var(--box);border:1px solid var(--rule);border-radius:0 6px 6px 6px;padding:12px 14px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.cmd code{flex:1;min-width:0;font:13.5px/1.5 ui-monospace,"SF Mono",Menlo,monospace;white-space:pre-wrap;word-break:break-all}
+.copy{font:12px ui-monospace,Menlo,monospace;color:var(--muted);background:none;border:1px solid var(--rule);border-radius:4px;padding:4px 10px;cursor:pointer}
+.copy:hover{color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.points{list-style:none;padding:0;margin:calc(var(--lh)*2) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.points b{display:block;font:400 21px/var(--lh) Georgia,serif}
+.points span{display:block;font-size:14.5px;line-height:24px;color:var(--muted)}
+.points code{font:13px ui-monospace,Menlo,monospace}
+footer{margin-top:auto;padding-top:calc(var(--lh)*2);font-size:14px;color:var(--muted)}
+footer a{color:inherit;text-underline-offset:3px}
+@media(max-width:720px){
+  body{background:repeating-linear-gradient(180deg,transparent 0,transparent calc(var(--lh) - 1px),var(--line) calc(var(--lh) - 1px),var(--line) var(--lh));background-attachment:fixed}
+  main{padding:calc(var(--lh)*2) 20px var(--lh)}
+  h1{font-size:38px;line-height:48px}
+  .points{grid-template-columns:1fr;gap:16px}
+}
+</style>
 </head>
 <body>
+<svg class="scribble" viewBox="0 0 520 260" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M20 70c14-28 26-30 24-6s-8 34 4 14 20-36 24-12-6 30 8 10 18-24 22-6 0 22 12 6 16-20 26-10 4 18 16 4 18-18 26-4 2 16 14 4 20-16 30-2"/>
+  <path d="M290 64c10-12 22-14 22 2s-12 20 2 8 18-22 24-6-4 18 10 6 16-18 24-2 2 14 14 2"/>
+  <path d="M20 134c12-20 22-22 22-4s-6 22 6 8 16-24 20-6-4 20 10 6 14-16 22-2 0 16 14 2 18-18 26-2 2 14 16 0 16-14 24 0"/>
+  <path d="M252 132c12-16 24-18 22 0s-8 18 6 6 18-20 22-4-2 16 12 4 14-16 22 0"/>
+  <path d="M20 198c12-22 24-22 22-2s-8 22 6 6 18-22 22-4-4 18 10 4 16-16 24 0 2 14 14 0"/>
+  <path d="M236 230 470 32"/>
+  <path d="M470 32l18-14 8 10-18 14z"/>
+  <path d="M236 230l-6 14 14-6"/>
+</svg>
 <main>
-<h1>Write it <em>right</em> the first time</h1>
-<p class="lead">A writing skill for Claude Code and Codex. It decides who the text is for before drafting, and writes in your voice from your own samples, so there is less to fix afterwards.</p>
-<p class="tools"><span>Claude Code</span><span>Codex</span></p>
+<div class="brand">yc-writing</div>
 
-<h2>Install the skill</h2>
-<div class="cmd"><code>git clone https://github.com/yyoonchul/yc-writing ~/.claude/skills/writing</code><button type="button">copy</button></div>
-<div class="cmd"><code>git clone https://github.com/yyoonchul/yc-writing ~/.codex/skills/writing</code><button type="button">copy</button></div>
-<p>Put two or three pieces you wrote into <code>voice/</code> for each kind of text, or add them with <code>/writing update</code>. Then ask for an essay, an email, or a report, or call <code>/writing</code>.</p>
+<h1>Write it right <em>before</em>,<br>not fix it after.</h1>
+<p class="lead">A writing skill for Claude Code and Codex that drafts in your own voice, and gets closer every time you add something you wrote.</p>
 
-<h2>What it does</h2>
-<ul>
-<li>Settles reader, purpose, kind, and length first, and asks only for what it cannot infer.</li>
-<li>Reads your samples before writing. They outweigh every other rule.</li>
-<li>Keeps ten plain principles instead of a long list of banned words.</li>
-<li>Rereads once as the reader and fixes only what fails.</li>
+<div class="tabs" role="tablist" aria-label="Provider">
+  <button role="tab" aria-selected="true" data-p="claude">Claude Code</button>
+  <button role="tab" aria-selected="false" data-p="codex">Codex</button>
+</div>
+<div class="cmd" role="tabpanel"><code id="cmd">git clone https://github.com/yyoonchul/yc-writing ~/.claude/skills/writing</code><button class="copy" type="button">copy</button></div>
+
+<ul class="points">
+  <li><b>Before, not after</b><span>It settles who the text is for and what it should do before the first sentence, so there is little left to fix.</span></li>
+  <li><b>Your voice</b><span>It reads your own essays, posts, and emails in <code>voice/</code> and writes like them, not like a model.</span></li>
+  <li><b>Grows as you write</b><span>Finish a piece, run <code id="upd">/writing update</code>, and the next draft sounds more like you.</span></li>
 </ul>
-<p>Rules that pile up across the system prompt, skills, and project files over-constrain newer models. This skill stays short on purpose. To clean up text that already exists, use an editing skill such as <a href="https://github.com/blader/humanizer">humanizer</a>.</p>
 
 <footer>
-yc-writing · <a href="SKILL.md">SKILL.md</a> · <a href="SKILL.ko.md">한국어</a> · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/yyoonchul/yc-writing">GitHub</a> · MIT
+<a href="https://github.com/yyoonchul/yc-writing">GitHub</a> · <a href="SKILL.md">SKILL.md</a> · <a href="SKILL.ko.md">한국어</a> · <a href="llms.txt">llms.txt</a> · MIT
 </footer>
 </main>
 <script>
-document.querySelectorAll('.cmd button').forEach(b=>b.addEventListener('click',()=>{
-  navigator.clipboard.writeText(b.previousElementSibling.textContent).then(()=>{b.textContent='copied';setTimeout(()=>b.textContent='copy',1500)});
+const P={
+  claude:{cmd:'git clone https://github.com/yyoonchul/yc-writing ~/.claude/skills/writing',upd:'/writing update'},
+  codex:{cmd:'git clone https://github.com/yyoonchul/yc-writing ~/.codex/skills/writing',upd:'$writing update'}
+};
+const cmd=document.getElementById('cmd'),upd=document.getElementById('upd'),tabs=document.querySelectorAll('[role=tab]');
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.setAttribute('aria-selected',x===t));
+  cmd.textContent=P[t.dataset.p].cmd;upd.textContent=P[t.dataset.p].upd;
 }));
+document.querySelector('.copy').addEventListener('click',e=>{
+  const b=e.currentTarget;
+  navigator.clipboard.writeText(cmd.textContent).then(()=>{b.textContent='copied';setTimeout(()=>b.textContent='copy',1500)});
+});
 </script>
 </body>
 </html>
