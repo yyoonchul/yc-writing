@@ -70,3 +70,5 @@ Text you wrote, or an AI draft you edited and sent yourself. See
 ## License
 
 MIT
+
+Icons from [Phosphor Icons](https://phosphoricons.com) (MIT).

@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light">
 <title>yc-writing: write it well in the first draft, not unslop it later</title>
 <meta name="description" content="A writing skill for Claude Code and Codex. It writes in your own voice from the first draft, and gets closer every time you add a piece you wrote.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="canonical" href="https://yyoonchul.github.io/yc-writing/">
 <meta name="keywords" content="Claude Code skill, Codex skill, Agent Skills, AI writing, writing skill, SKILL.md, write in my voice, avoid AI writing, humanizer alternative">
 <meta property="og:type" content="website">
@@ -40,8 +41,12 @@ h1 em{color:var(--accent)}
 .tabs button[aria-selected=true]{color:var(--panel-ink);background:rgba(255,255,255,.12)}
 .cmd{display:flex;align-items:center;gap:12px;padding:16px 18px}
 .cmd code{flex:1;min-width:0;font:14px/1.5 ui-monospace,"SF Mono",Menlo,monospace;white-space:pre-wrap;word-break:break-all}
-.copy{font:12px ui-monospace,Menlo,monospace;color:var(--panel-muted);background:none;border:1px solid var(--panel-rule);border-radius:4px;padding:4px 10px;cursor:pointer}
-.copy:hover{color:var(--panel-ink)}
+.copy{display:grid;place-items:center;width:32px;height:32px;flex:none;color:var(--panel-muted);background:none;border:0;border-radius:6px;cursor:pointer}
+.copy:hover{color:var(--panel-ink);background:rgba(255,255,255,.1)}
+.copy svg{width:18px;height:18px;grid-area:1/1}
+.copy .i-check{opacity:0}
+.copy.done .i-copy{opacity:0}
+.copy.done .i-check{opacity:1;color:#f4a06a}
 button:focus-visible,a:focus-visible{outline:2px solid #ea580c;outline-offset:2px}
 .points{list-style:none;padding:0;margin:clamp(28px,6vh,56px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;width:100%}
 .points b{display:block;font:400 21px/1.4 var(--serif);margin-bottom:6px}
@@ -66,7 +71,7 @@ footer a{color:inherit;text-underline-offset:3px}
   <button role="tab" aria-selected="true" data-p="claude">Claude Code</button>
   <button role="tab" aria-selected="false" data-p="codex">Codex</button>
 </div>
-<div class="cmd" role="tabpanel"><code id="cmd">git clone https://github.com/yyoonchul/yc-writing ~/.claude/skills/writing</code><button class="copy" type="button">copy</button></div>
+<div class="cmd" role="tabpanel"><code id="cmd">git clone https://github.com/yyoonchul/yc-writing ~/.claude/skills/writing</code><button class="copy" type="button" aria-label="Copy command" title="Copy"><svg class="i-copy" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M184,64H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H184a8,8,0,0,0,8-8V72A8,8,0,0,0,184,64Zm-8,144H48V80H176ZM224,40V184a8,8,0,0,1-16,0V48H72a8,8,0,0,1,0-16H216A8,8,0,0,1,224,40Z"/></svg><svg class="i-check" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></button></div>
 </div>
 
 <ul class="points">
@@ -92,7 +97,7 @@ tabs.forEach(t=>t.addEventListener('click',()=>{
 }));
 document.querySelector('.copy').addEventListener('click',e=>{
   const b=e.currentTarget;
-  navigator.clipboard.writeText(cmd.textContent).then(()=>{b.textContent='copied';setTimeout(()=>b.textContent='copy',1500)});
+  navigator.clipboard.writeText(cmd.textContent).then(()=>{b.classList.add('done');b.setAttribute('aria-label','Copied');setTimeout(()=>{b.classList.remove('done');b.setAttribute('aria-label','Copy command')},1500)});
 });
 </script>
 </body>
